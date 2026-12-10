@@ -367,6 +367,9 @@
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:clamp(16px,2.2vw,24px);
   }
+  /* 第五张：横跨两列 */
+  .card.wide{grid-column:1 / -1;min-height:0;}
+  .card.wide .desc{max-width:46em;}
 
   .card{
     display:flex;flex-direction:column;
@@ -507,6 +510,7 @@
   .d2{transition-delay:.14s}
   .d3{transition-delay:.22s}
   .d4{transition-delay:.3s}
+  .d5{transition-delay:.38s}
 
   /* ===== 响应式 ===== */
   @media (max-width:960px){
@@ -569,6 +573,7 @@
       <a href="#p2">工作台</a>
       <a href="#p3">万页集</a>
       <a href="#p4">备忘录</a>
+      <a href="#p5">写作台</a>
     </nav>
   </div>
 </header>
@@ -578,12 +583,12 @@
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="kicker">Private archive system · 2026</p>
-      <h1 class="sr-only">RepL1ca_boat 的四个本地小站</h1>
+      <h1 class="sr-only">RepL1ca_boat 的五个本地小站</h1>
       <div class="hero-mark" aria-hidden="true">
         <img src="assets/books.png" alt="">
       </div>
       <p class="hero-sub">
-        跑团档案、备团工作台、读书的万页集，还有一张放在桌面的备忘录。<br>
+        跑团档案、备团工作台、读书的万页集、给 AO3 排版的写作台，还有一张放在桌面的备忘录。<br>
         <b>数据全部留在你自己的电脑里</b>，不用注册，不用联网，随时翻得开。
       </p>
       <div class="hero-actions">
@@ -591,19 +596,19 @@
           打开档案室
           <span aria-hidden="true">→</span>
         </a>
-        <a class="btn btn-ghost" href="#projects">看看四个项目</a>
+        <a class="btn btn-ghost" href="#projects">看看五个项目</a>
       </div>
       <div class="hero-meta" aria-label="站点特性">
         <span><i></i>WEB · EXE</span>
         <span><i></i>LOCAL FIRST</span>
         <span><i></i>NO LOGIN</span>
-        <span><i></i>4 PROJECTS</span>
+        <span><i></i>5 PROJECTS</span>
       </div>
     </div>
 
     <div class="index-panel glass" role="navigation" aria-label="项目索引">
       <div class="index-head">
-        <p class="pixel">INDEX / 04</p>
+        <p class="pixel">INDEX / 05</p>
         <span class="live"><span class="live-dot"></span>ALL LOCAL</span>
       </div>
 
@@ -627,6 +632,11 @@
         <span><strong>备忘录</strong><small>MEMO</small></span>
         <span class="idx-type">EXE</span>
       </a>
+      <a class="idx-row" href="#p5">
+        <span class="num">05</span>
+        <span><strong>写作台</strong><small>DOKUMENT</small></span>
+        <span class="idx-type">WEB</span>
+      </a>
     </div>
   </div>
 </section>
@@ -636,7 +646,7 @@
   <div id="p1"></div>
   <div class="sec-head">
     <div>
-      <p class="kicker">Projects / 四个入口</p>
+      <p class="kicker">Projects / 五个入口</p>
       <h2>挑一个开始翻</h2>
     </div>
     <p class="note">每个入口都独立运行、各自存档；网页版直接打开，桌面版下载后装在本机。</p>
@@ -748,6 +758,35 @@
         </div>
       </div>
     </article>
+
+    <!-- 写作台 -->
+    <article class="card glass reveal d5 wide" id="p5">
+      <span class="wm">DOKUMENT</span>
+      <div class="card-in">
+        <div class="card-head">
+          <span class="num">05</span>
+          <span class="tag">WEB · LOCAL SAVE</span>
+        </div>
+        <h3>写作台</h3>
+        <p class="latin">Dokument / AO3 Workskin</p>
+        <p class="desc">
+          专门给 AO3 写文用的排版台：左栏编辑台写正文，右栏样式库调字体、字号、行距与段间距，
+          阅读预览和 AO3 预览并排对照。<b>写完点「复制 AO3 全文」</b>，到 AO3 正文切 HTML 模式粘进去就能发；
+          皮肤 CSS 也能一键复制。文稿存在浏览器本地，不上传。
+        </p>
+        <ul class="chips">
+          <li>样式库</li>
+          <li>AO3 预览</li>
+          <li>复制全文</li>
+          <li>皮肤 CSS</li>
+          <li>导出 HTML</li>
+          <li>本地保存</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn btn-gold btn-sm" href="https://rel1caboat.github.io/Dokument/" target="_blank" rel="noopener">进入写作台 →</a>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -785,8 +824,8 @@
     <div class="step glass reveal">
       <span class="n">03</span>
       <div>
-        <h4>四块地方，一个习惯</h4>
-        <p>带团前在工作台拆模组，跑完在档案室归档，闲下来往万页集写两句，桌面上留一张备忘。</p>
+        <h4>五块地方，一个习惯</h4>
+        <p>带团前在工作台拆模组，跑完在档案室归档，闲下来往万页集写两句，写文时在写作台排版，桌面上留一张备忘。</p>
         <p class="step-note">全部本地优先：不上传、不同步、不登录，换电脑时用导出 / 导入带走。</p>
       </div>
       <a class="btn btn-ghost btn-sm" href="#projects">回到项目 ↑</a>
@@ -799,7 +838,7 @@
   <div class="wrap foot">
     <div>
       <p class="foot-mark">RepL1ca_boat</p>
-      <p class="foot-copy">四个小站 · 都在本地<br>所有数据存在你自己的电脑里。</p>
+      <p class="foot-copy">五个小站 · 都在本地<br>所有数据存在你自己的电脑里。</p>
     </div>
     <div class="foot-right">
       LOCAL FIRST / NO LOGIN<br>

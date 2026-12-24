@@ -213,9 +213,8 @@
     background:
       radial-gradient(120% 100% at 8% 0%, rgba(255,244,214,.10) 0%, rgba(255,244,214,0) 52%),
       linear-gradient(150deg, rgba(255,255,255,.085) 0%, rgba(255,255,255,.025) 42%, rgba(217,182,101,.04) 100%),
-      rgba(20,18,26,.62);
+      rgba(20,18,26,.88);
     border:1px solid var(--line);
-    -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 24px 46px -32px rgba(0,0,0,.9);
     transition:border-color .35s var(--ease), box-shadow .35s var(--ease), background-color .35s var(--ease);
   }
@@ -234,11 +233,41 @@
     background:
       radial-gradient(120% 100% at 8% 0%, rgba(255,244,214,.16) 0%, rgba(255,244,214,0) 52%),
       linear-gradient(150deg, rgba(255,255,255,.10) 0%, rgba(217,182,101,.06) 100%),
-      rgba(28,24,32,.72);
+      rgba(28,24,32,.92);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 28px 50px -24px rgba(0,0,0,.95), 0 0 34px -10px rgba(217,182,101,.4);
   }
   .board-card:focus-visible{outline:none;}
   .board-card:focus-visible .board{outline-offset:3px;outline:2px solid rgba(217,182,101,.75);}
+  .board-card{cursor:pointer;}
+
+  /* 详情浮层 */
+  .modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;visibility:hidden;opacity:0;transition:opacity .3s var(--ease), visibility .3s;}
+  .modal.is-open{visibility:visible;opacity:1;}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(4,4,7,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
+  .modal-panel{
+    position:relative;width:100%;max-width:430px;padding:30px 28px 26px;border-radius:20px;
+    background:
+      radial-gradient(120% 100% at 8% 0%, rgba(255,244,214,.12) 0%, rgba(255,244,214,0) 52%),
+      linear-gradient(150deg, rgba(255,255,255,.09) 0%, rgba(217,182,101,.05) 100%),
+      rgba(22,20,28,.96);
+    border:1px solid var(--line);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 34px 70px -30px rgba(0,0,0,.95);
+    transform:translateY(14px) scale(.97);transition:transform .35s var(--ease);
+  }
+  .modal.is-open .modal-panel{transform:none;}
+  .modal-close{
+    position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:9px;border:1px solid var(--line-soft);
+    background:rgba(255,255,255,.04);color:var(--dim);font-size:16px;line-height:1;cursor:pointer;
+    display:grid;place-items:center;transition:color .3s,border-color .3s,background .3s;
+  }
+  .modal-close:hover{color:var(--gold-hi);border-color:var(--line);background:rgba(217,182,101,.12);}
+  .modal-meta{margin:0 0 10px;font-family:var(--pixel);font-size:9px;letter-spacing:.16em;color:var(--gold-mid);}
+  .modal-name{margin:0;font-size:26px;font-weight:900;letter-spacing:.01em;line-height:1.12;}
+  .modal-intro{margin:12px 0 0;font-size:13.5px;line-height:1.85;font-weight:300;color:var(--dim);}
+  .modal-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;}
+  .modal-actions .btn{flex:1 1 auto;justify-content:center;}
+
+  .index-link{background:none;border:0;padding:0;font:inherit;cursor:pointer;}
 
   .hero-bottombar{border-top:1px solid var(--line-soft);padding-top:1rem;display:flex;flex-direction:column;gap:.9rem;}
   .hero-subtitle{margin:0;max-width:38em;font-size:14px;line-height:1.9;color:var(--dim);font-weight:300;}
@@ -362,6 +391,7 @@
       <span class="brand-name">RepL1ca_boat</span>
     </a>
     <nav class="nav-links" aria-label="项目列表">
+      <a href="#top" data-nav-home>主页</a>
       <a href="#p1">档案室</a>
       <a href="#p2">工作台</a>
       <a href="#p3">万页集</a>
@@ -398,7 +428,7 @@
             <span class="orbit-cross cross-left" aria-hidden="true">+</span>
             <span class="orbit-cross cross-right" aria-hidden="true">+</span>
 
-            <a class="board-card" id="p1" data-stage-card data-index="0" href="https://rel1caboat.github.io/TRPGArchiv/" target="_blank" rel="noopener" aria-label="档案室 · CoC 跑团档案柜">
+            <div class="board-card" id="p1" data-stage-card role="button" tabindex="0" data-index="0" aria-label="档案室 · CoC 跑团档案柜">
               <div class="board">
                 <div class="board-top">
                   <span class="board-meta"><span class="board-num">01</span><i class="board-dot"></i><span>WEB · EXE</span></span>
@@ -410,9 +440,9 @@
                   <p class="board-intro">CoC 跑团的私人档案柜：模组、角色、场次、线索图与心愿单，收进一本随时能翻开的册子。</p>
                 </div>
               </div>
-            </a>
+            </div>
 
-            <a class="board-card" id="p2" data-stage-card data-index="1" href="https://rel1caboat.github.io/TRPGwork-Vorbereitung/" target="_blank" rel="noopener" aria-label="工作台 · 备团准备台">
+            <div class="board-card" id="p2" data-stage-card role="button" tabindex="0" data-index="1" aria-label="工作台 · 备团准备台">
               <div class="board">
                 <div class="board-top">
                   <span class="board-meta"><span class="board-num">02</span><i class="board-dot"></i><span>WEB</span></span>
@@ -424,9 +454,9 @@
                   <p class="board-intro">从 Word、PDF、TXT 导入模组，拆成一张张备团卡，书签关系导图自动长出来。</p>
                 </div>
               </div>
-            </a>
+            </div>
 
-            <a class="board-card" id="p3" data-stage-card data-index="2" href="https://rel1caboat.github.io/record/" target="_blank" rel="noopener" aria-label="万页集 · 读书观影记录">
+            <div class="board-card" id="p3" data-stage-card role="button" tabindex="0" data-index="2" aria-label="万页集 · 读书观影记录">
               <div class="board">
                 <div class="board-top">
                   <span class="board-meta"><span class="board-num">03</span><i class="board-dot"></i><span>WEB</span></span>
@@ -438,9 +468,9 @@
                   <p class="board-intro">读过、看过的都记下来：书籍影视各成一档，摘抄、心愿单、备忘各有一页。</p>
                 </div>
               </div>
-            </a>
+            </div>
 
-            <a class="board-card" id="p4" data-stage-card data-index="3" href="备忘录.exe" download="备忘录.exe" aria-label="备忘录 · 桌面便携便签">
+            <div class="board-card" id="p4" data-stage-card role="button" tabindex="0" data-index="3" aria-label="备忘录 · 桌面便携便签">
               <div class="board">
                 <div class="board-top">
                   <span class="board-meta"><span class="board-num">04</span><i class="board-dot exe"></i><span>EXE</span></span>
@@ -452,9 +482,9 @@
                   <p class="board-intro">桌面液态玻璃便签，单文件双击即用，记下的东西留在自己电脑里，不用联网。</p>
                 </div>
               </div>
-            </a>
+            </div>
 
-            <a class="board-card" id="p5" data-stage-card data-index="4" href="https://rel1caboat.github.io/Dokument/" target="_blank" rel="noopener" aria-label="写作台 · AO3 排版台">
+            <div class="board-card" id="p5" data-stage-card role="button" tabindex="0" data-index="4" aria-label="写作台 · AO3 排版台">
               <div class="board">
                 <div class="board-top">
                   <span class="board-meta"><span class="board-num">05</span><i class="board-dot"></i><span>WEB</span></span>
@@ -466,9 +496,9 @@
                   <p class="board-intro">AO3 写文排版台：样式库调字体行距，复制全文到 AO3 正文，皮肤 CSS 一键复制。</p>
                 </div>
               </div>
-            </a>
+            </div>
 
-            <a class="board-card" id="p6" data-stage-card data-index="5" href="https://rel1caboat.github.io/book/" target="_blank" rel="noopener" aria-label="封面工坊 · 封面排版构成台">
+            <div class="board-card" id="p6" data-stage-card role="button" tabindex="0" data-index="5" aria-label="封面工坊 · 封面排版构成台">
               <div class="board">
                 <div class="board-top">
                   <span class="board-meta"><span class="board-num">06</span><i class="board-dot"></i><span>WEB</span></span>
@@ -480,7 +510,7 @@
                   <p class="board-intro">封面排版构成台：书名署名简介自由摆放，图层网格，风格预设一键套用，导出图片。</p>
                 </div>
               </div>
-            </a>
+            </div>
           </div>
         </div>
       </div>
@@ -491,12 +521,12 @@
           <b>数据全部留在你自己的电脑里</b>，不用注册，不用联网，随时翻得开。
         </p>
         <nav class="hero-index" aria-label="项目索引">
-          <a class="index-link" data-index-link="0" href="https://rel1caboat.github.io/TRPGArchiv/" target="_blank" rel="noopener"><span class="index-num">01</span><span class="index-name">档案室</span></a>
-          <a class="index-link" data-index-link="1" href="https://rel1caboat.github.io/TRPGwork-Vorbereitung/" target="_blank" rel="noopener"><span class="index-num">02</span><span class="index-name">工作台</span></a>
-          <a class="index-link" data-index-link="2" href="https://rel1caboat.github.io/record/" target="_blank" rel="noopener"><span class="index-num">03</span><span class="index-name">万页集</span></a>
-          <a class="index-link" data-index-link="3" href="备忘录.exe" download="备忘录.exe"><span class="index-num">04</span><span class="index-name">备忘录</span></a>
-          <a class="index-link" data-index-link="4" href="https://rel1caboat.github.io/Dokument/" target="_blank" rel="noopener"><span class="index-num">05</span><span class="index-name">写作台</span></a>
-          <a class="index-link" data-index-link="5" href="https://rel1caboat.github.io/book/" target="_blank" rel="noopener"><span class="index-num">06</span><span class="index-name">封面工坊</span></a>
+          <button type="button" class="index-link" data-index-link="0"><span class="index-num">01</span><span class="index-name">档案室</span></button>
+          <button type="button" class="index-link" data-index-link="1"><span class="index-num">02</span><span class="index-name">工作台</span></button>
+          <button type="button" class="index-link" data-index-link="2"><span class="index-num">03</span><span class="index-name">万页集</span></button>
+          <button type="button" class="index-link" data-index-link="3"><span class="index-num">04</span><span class="index-name">备忘录</span></button>
+          <button type="button" class="index-link" data-index-link="4"><span class="index-num">05</span><span class="index-name">写作台</span></button>
+          <button type="button" class="index-link" data-index-link="5"><span class="index-num">06</span><span class="index-name">封面工坊</span></button>
         </nav>
       </div>
     </div>
@@ -592,6 +622,21 @@
   </div>
 </footer>
 
+<!-- ===== 详情浮层 ===== -->
+<div class="modal" id="detail-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-panel">
+    <button class="modal-close" type="button" data-modal-close aria-label="关闭">×</button>
+    <p class="modal-meta" id="modal-meta"></p>
+    <h2 class="modal-name" id="modal-name"></h2>
+    <p class="modal-intro" id="modal-intro"></p>
+    <div class="modal-actions">
+      <a class="btn btn-gold" id="modal-repo" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      <a class="btn btn-ghost" id="modal-url">站点直链 ↗</a>
+    </div>
+  </div>
+</div>
+
 <script>
   /* 指针高光：下载步骤与轮转卡片 */
   (function () {
@@ -606,6 +651,84 @@
         el.style.setProperty('--mx', '50%');
         el.style.setProperty('--my', '-12%');
       });
+    });
+  })();
+
+  /* 详情浮层：卡片 / 名字排点开，列仓库与直链 */
+  (function () {
+    var modal = document.getElementById('detail-modal');
+    if (!modal) return;
+    var cards = Array.prototype.slice.call(document.querySelectorAll('[data-stage-card]'));
+    var links = Array.prototype.slice.call(document.querySelectorAll('[data-index-link]'));
+    var metaEl = document.getElementById('modal-meta');
+    var nameEl = document.getElementById('modal-name');
+    var introEl = document.getElementById('modal-intro');
+    var repoBtn = document.getElementById('modal-repo');
+    var urlBtn = document.getElementById('modal-url');
+    var closeBtn = modal.querySelector('.modal-close');
+
+    var DETAILS = [
+      { repo:'https://github.com/ReL1caBOAT/TRPGArchiv', url:'https://rel1caboat.github.io/TRPGArchiv/', urlLabel:'站点直链 ↗' },
+      { repo:'https://github.com/ReL1caBOAT/TRPGwork-Vorbereitung', url:'https://rel1caboat.github.io/TRPGwork-Vorbereitung/', urlLabel:'站点直链 ↗' },
+      { repo:'https://github.com/ReL1caBOAT/record', url:'https://rel1caboat.github.io/record/', urlLabel:'站点直链 ↗' },
+      { repo:null, url:'备忘录.exe', urlLabel:'下载 备忘录.exe ↓', download:true },
+      { repo:'https://github.com/ReL1caBOAT/Dokument', url:'https://rel1caboat.github.io/Dokument/', urlLabel:'站点直链 ↗' },
+      { repo:'https://github.com/ReL1caBOAT/book', url:'https://rel1caboat.github.io/book/', urlLabel:'站点直链 ↗' }
+    ];
+
+    var lastFocus = null;
+    function open(i) {
+      var d = DETAILS[i], card = cards[i];
+      if (!d || !card) return;
+      metaEl.textContent = card.querySelector('.board-num').textContent.trim() + ' · ' + card.querySelector('.board-latin').textContent.trim();
+      nameEl.textContent = card.querySelector('.board-name').textContent.trim();
+      introEl.textContent = card.querySelector('.board-intro').textContent.trim();
+
+      if (d.repo) {
+        repoBtn.style.display = '';
+        repoBtn.href = d.repo;
+      } else {
+        repoBtn.style.display = 'none';
+      }
+      urlBtn.href = d.url;
+      urlBtn.textContent = d.urlLabel;
+      if (d.download) {
+        urlBtn.setAttribute('download', '备忘录.exe');
+        urlBtn.removeAttribute('target');
+        urlBtn.removeAttribute('rel');
+      } else {
+        urlBtn.target = '_blank';
+        urlBtn.rel = 'noopener';
+        urlBtn.removeAttribute('download');
+      }
+
+      lastFocus = document.activeElement;
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    }
+    function close() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    cards.forEach(function (card, i) {
+      card.addEventListener('click', function () { open(i); });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); }
+      });
+    });
+    links.forEach(function (l, i) {
+      l.addEventListener('click', function () { open(i); });
+    });
+    modal.addEventListener('click', function (e) {
+      if (e.target.closest('[data-modal-close]')) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) close();
     });
   })();
 
@@ -776,8 +899,7 @@
   (function () {
     var nav = document.getElementById('site-nav');
     var bar = document.getElementById('progress-bar');
-    var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
-    var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+    var homeLink = document.querySelector('[data-nav-home]');
 
     function onScroll() {
       var h = document.documentElement;
@@ -785,22 +907,11 @@
       var max = Math.max(1, h.scrollHeight - window.innerHeight);
       bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / max)) + ')';
       nav.classList.toggle('is-compact', y > window.innerHeight * 0.4);
+      if (homeLink) homeLink.classList.toggle('is-active', y < 60);
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
     onScroll();
-
-    var activeSet = sections.filter(Boolean);
-    if (activeSet.length) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (!en.isIntersecting) return;
-          var idx = sections.indexOf(en.target);
-          links.forEach(function (a, i) { a.classList.toggle('is-active', i === idx); });
-        });
-      }, { threshold: 0.4 });
-      sections.forEach(function (s) { if (s) io.observe(s); });
-    }
   })();
 
   /* 页脚巨幅字标：随滚动轻微视差 */

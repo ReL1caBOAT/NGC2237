@@ -898,14 +898,14 @@
           warm: Math.random() > 0.25
         });
       }
-      var gn = Math.round(Math.min(520, Math.max(260, W * H / 1700)));
-      var sig = H * 0.15;
+      var gn = Math.round(Math.min(700, Math.max(340, W * H / 1200)));
+      var sig = H * 0.16;
       for (var j = 0; j < gn; j++) {
         var p = bandPoint((Math.random() - 0.5) * W, gauss() * sig);
         gal.push({
           x: p.x, y: p.y,
-          r: 0.15 + Math.random() * 0.6,
-          a: 0.18 + Math.random() * 0.32,
+          r: 0.15 + Math.random() * 0.7,
+          a: 0.28 + Math.random() * 0.32,
           ph: Math.random() * Math.PI * 2,
           sp: 0.3 + Math.random() * 0.8,
           warm: Math.random() > 0.5
@@ -916,15 +916,25 @@
     function buildGlow() {
       glow.width = W; glow.height = H;
       gctx.clearRect(0, 0, W, H);
-      var blobs = [-0.48, -0.24, 0, 0.24, 0.48];
-      for (var i = 0; i < blobs.length; i++) {
-        var p = bandPoint(blobs[i] * W, gauss() * H * 0.06);
-        var rad = W * (0.28 + Math.random() * 0.14);
-        var g = gctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad);
-        g.addColorStop(0, i === 2 ? 'rgba(238,228,205,0.12)' : 'rgba(205,215,235,0.10)');
-        g.addColorStop(1, 'rgba(205,215,235,0)');
-        gctx.fillStyle = g;
-        gctx.beginPath(); gctx.arc(p.x, p.y, rad, 0, Math.PI * 2); gctx.fill();
+      var wide = [-0.5, -0.25, 0, 0.25, 0.5];
+      for (var i = 0; i < wide.length; i++) {
+        var pw = bandPoint(wide[i] * W, gauss() * H * 0.07);
+        var radw = W * (0.34 + Math.random() * 0.12);
+        var gw = gctx.createRadialGradient(pw.x, pw.y, 0, pw.x, pw.y, radw);
+        gw.addColorStop(0, 'rgba(198,212,232,0.10)');
+        gw.addColorStop(1, 'rgba(198,212,232,0)');
+        gctx.fillStyle = gw;
+        gctx.beginPath(); gctx.arc(pw.x, pw.y, radw, 0, Math.PI * 2); gctx.fill();
+      }
+      var core = [-0.18, 0.08, 0.3];
+      for (var c = 0; c < core.length; c++) {
+        var pc = bandPoint(core[c] * W, gauss() * H * 0.05);
+        var radc = W * (0.18 + Math.random() * 0.1);
+        var gc = gctx.createRadialGradient(pc.x, pc.y, 0, pc.x, pc.y, radc);
+        gc.addColorStop(0, 'rgba(238,228,205,0.22)');
+        gc.addColorStop(1, 'rgba(238,228,205,0)');
+        gctx.fillStyle = gc;
+        gctx.beginPath(); gctx.arc(pc.x, pc.y, radc, 0, Math.PI * 2); gctx.fill();
       }
     }
     function resize() {

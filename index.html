@@ -214,7 +214,7 @@
   }
   .board-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
   .board-meta{display:inline-flex;align-items:center;gap:8px;font-family:var(--pixel);font-size:9px;letter-spacing:.08em;color:var(--faint);}
-  .board-num{color:var(--gold);}
+  .board-numdot{width:5px;height:5px;border-radius:50%;background:var(--gold-lo);flex:none;}
   .board-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(217,182,101,.8);}
   .board-dot.exe{background:var(--green);box-shadow:0 0 10px rgba(143,227,176,.9);}
   .board-arrow{color:rgba(243,239,230,.42);font-size:13px;font-weight:300;line-height:1;display:inline-block;transition:transform .3s var(--ease), color .3s var(--ease);}
@@ -397,7 +397,7 @@
             <div class="board-card" id="p1" data-stage-card role="button" tabindex="0" data-index="0" aria-label="档案室 · CoC 跑团档案柜">
               <div class="board">
                 <div class="board-top">
-                  <span class="board-meta"><span class="board-num">01</span><i class="board-dot"></i><span>WEB · EXE</span></span>
+                  <span class="board-meta"><span class="board-numdot"></span><i class="board-dot"></i><span>WEB · EXE</span></span>
                   <span class="board-arrow" aria-hidden="true">↗</span>
                 </div>
                 <div class="board-info">
@@ -411,7 +411,7 @@
             <div class="board-card" id="p2" data-stage-card role="button" tabindex="0" data-index="1" aria-label="工作台 · 备团准备台">
               <div class="board">
                 <div class="board-top">
-                  <span class="board-meta"><span class="board-num">02</span><i class="board-dot"></i><span>WEB</span></span>
+                  <span class="board-meta"><span class="board-numdot"></span><i class="board-dot"></i><span>WEB</span></span>
                   <span class="board-arrow" aria-hidden="true">↗</span>
                 </div>
                 <div class="board-info">
@@ -425,7 +425,7 @@
             <div class="board-card" id="p3" data-stage-card role="button" tabindex="0" data-index="2" aria-label="万页集 · 读书观影记录">
               <div class="board">
                 <div class="board-top">
-                  <span class="board-meta"><span class="board-num">03</span><i class="board-dot"></i><span>WEB</span></span>
+                  <span class="board-meta"><span class="board-numdot"></span><i class="board-dot"></i><span>WEB</span></span>
                   <span class="board-arrow" aria-hidden="true">↗</span>
                 </div>
                 <div class="board-info">
@@ -439,7 +439,7 @@
             <div class="board-card" id="p4" data-stage-card role="button" tabindex="0" data-index="3" aria-label="备忘录 · 桌面便携便签">
               <div class="board">
                 <div class="board-top">
-                  <span class="board-meta"><span class="board-num">04</span><i class="board-dot exe"></i><span>EXE</span></span>
+                  <span class="board-meta"><span class="board-numdot"></span><i class="board-dot exe"></i><span>EXE</span></span>
                   <span class="board-arrow" aria-hidden="true">↗</span>
                 </div>
                 <div class="board-info">
@@ -453,7 +453,7 @@
             <div class="board-card" id="p5" data-stage-card role="button" tabindex="0" data-index="4" aria-label="写作台 · AO3 排版台">
               <div class="board">
                 <div class="board-top">
-                  <span class="board-meta"><span class="board-num">05</span><i class="board-dot"></i><span>WEB</span></span>
+                  <span class="board-meta"><span class="board-numdot"></span><i class="board-dot"></i><span>WEB</span></span>
                   <span class="board-arrow" aria-hidden="true">↗</span>
                 </div>
                 <div class="board-info">
@@ -467,7 +467,7 @@
             <div class="board-card" id="p6" data-stage-card role="button" tabindex="0" data-index="5" aria-label="封面工坊 · 封面排版构成台">
               <div class="board">
                 <div class="board-top">
-                  <span class="board-meta"><span class="board-num">06</span><i class="board-dot"></i><span>WEB</span></span>
+                  <span class="board-meta"><span class="board-numdot"></span><i class="board-dot"></i><span>WEB</span></span>
                   <span class="board-arrow" aria-hidden="true">↗</span>
                 </div>
                 <div class="board-info">
@@ -481,7 +481,7 @@
             <div class="board-card" id="p7" data-stage-card role="button" tabindex="0" data-index="6" aria-label="灯 · 离线文档软件">
               <div class="board">
                 <div class="board-top">
-                  <span class="board-meta"><span class="board-num">07</span><i class="board-dot exe"></i><span>EXE</span></span>
+                  <span class="board-meta"><span class="board-numdot"></span><i class="board-dot exe"></i><span>EXE</span></span>
                   <span class="board-arrow" aria-hidden="true">↗</span>
                 </div>
                 <div class="board-info">
@@ -616,7 +616,7 @@
     function open(i) {
       var d = DETAILS[i], card = cards[i];
       if (!d || !card) return;
-      metaEl.textContent = card.querySelector('.board-num').textContent.trim() + ' · ' + card.querySelector('.board-latin').textContent.trim();
+      metaEl.textContent = card.querySelector('.board-latin').textContent.trim();
       nameEl.textContent = card.querySelector('.board-name').textContent.trim();
       introEl.textContent = card.querySelector('.board-intro').textContent.trim();
 
@@ -682,7 +682,7 @@
 
     var TAU = Math.PI * 2;
     var base = cards.map(function (_, i) { return i * TAU / n; });
-    var spinSpeed = 0.18;            // 弧度 / 秒
+    var spinSpeed = -0.18;           // 弧度 / 秒（负值 = 顺时针）
     var f = 340, p = 42, m = 156;    // 轨道半径 / 扁率 / 景深
     var h = 0, g = 0;                // 当前转角 / 角速度
     var hoverCard = -1, focusCard = -1, hoverLink = -1;

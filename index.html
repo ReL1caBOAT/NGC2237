@@ -265,11 +265,11 @@
 
   .hero-bottombar{border-top:1px solid var(--line-soft);padding-top:1rem;display:flex;flex-direction:column;gap:.9rem;}
   .hero-index{flex-wrap:wrap;width:100%;display:flex;align-items:center;justify-content:flex-end;gap:.4rem 1.4rem;}
-  .index-link{color:var(--dim);display:inline-flex;align-items:baseline;gap:.4rem;padding-bottom:.35rem;position:relative;text-decoration:none;transition:color .25s;}
+  .index-link{color:var(--dim);display:inline-flex;align-items:center;gap:.45rem;padding-bottom:.35rem;position:relative;text-decoration:none;transition:color .25s;}
   .index-link::after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:0;transition:transform .35s var(--ease);}
   .index-link:hover,.index-link:focus-visible,.index-link.is-active{color:var(--gold-hi);}
   .index-link:hover::after,.index-link:focus-visible::after,.index-link.is-active::after{transform:scaleX(1);}
-  .index-num{font-family:var(--pixel);font-size:9px;color:var(--gold-lo);}
+  .index-dot{width:5px;height:5px;border-radius:50%;background:var(--gold-lo);flex:none;}
   .index-name{font-size:13px;font-weight:500;}
 
   /* ===== 关于 ===== */
@@ -497,13 +497,13 @@
 
       <div class="hero-bottombar">
         <nav class="hero-index" aria-label="项目索引">
-          <button type="button" class="index-link" data-index-link="0"><span class="index-num">01</span><span class="index-name">档案室</span></button>
-          <button type="button" class="index-link" data-index-link="1"><span class="index-num">02</span><span class="index-name">工作台</span></button>
-          <button type="button" class="index-link" data-index-link="2"><span class="index-num">03</span><span class="index-name">万页集</span></button>
-          <button type="button" class="index-link" data-index-link="3"><span class="index-num">04</span><span class="index-name">备忘录</span></button>
-          <button type="button" class="index-link" data-index-link="4"><span class="index-num">05</span><span class="index-name">写作台</span></button>
-          <button type="button" class="index-link" data-index-link="5"><span class="index-num">06</span><span class="index-name">封面工坊</span></button>
-          <button type="button" class="index-link" data-index-link="6"><span class="index-num">07</span><span class="index-name">灯</span></button>
+          <button type="button" class="index-link" data-index-link="0"><span class="index-dot"></span><span class="index-name">档案室</span></button>
+          <button type="button" class="index-link" data-index-link="1"><span class="index-dot"></span><span class="index-name">工作台</span></button>
+          <button type="button" class="index-link" data-index-link="2"><span class="index-dot"></span><span class="index-name">万页集</span></button>
+          <button type="button" class="index-link" data-index-link="3"><span class="index-dot"></span><span class="index-name">备忘录</span></button>
+          <button type="button" class="index-link" data-index-link="4"><span class="index-dot"></span><span class="index-name">写作台</span></button>
+          <button type="button" class="index-link" data-index-link="5"><span class="index-dot"></span><span class="index-name">封面工坊</span></button>
+          <button type="button" class="index-link" data-index-link="6"><span class="index-dot"></span><span class="index-name">灯</span></button>
         </nav>
       </div>
     </div>
